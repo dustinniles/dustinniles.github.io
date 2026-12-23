@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal hub for Dustin Niles at https://dustinniles.com: one static page (intro, photographs, interests, contact) built with Next.js (App Router, static export), TypeScript and Tailwind CSS 4, hosted on GitHub Pages.
+Personal hub for Dustin Niles at https://dustinniles.com: one static page (intro, work, interests, photographs, contact) built with Next.js (App Router, static export), TypeScript and Tailwind CSS 4, hosted on GitHub Pages.
 
 ## Commands
 
@@ -18,7 +18,7 @@ npm run lint     # ESLint
 
 ```
 app/
-  content.ts        # All editable content: intro, photos, interests, links, form address
+  content.ts        # All editable content: intro, work, interests, photos, links, form address
   page.tsx          # The whole page
   layout.tsx        # Metadata, skip link
   globals.css       # Colors (light and dark) and fonts
@@ -34,7 +34,7 @@ originals/          # Full-size source files that shouldn't be published
 
 ## Design
 
-A quiet gallery wall: neutral background, lots of space, small type, and uncropped photos with wall labels beside them. IBM Plex Sans, self-hosted. Supports light and dark mode.
+An all-around personal and professional hub, not a photography portfolio: work comes first and photos are one small section. Quiet and neutral, with lots of space, small type and uncropped photos. IBM Plex Sans, self-hosted. Supports light and dark mode.
 
 `specs/001-website-frontend/`, `WebsiteFlow.md`, `SpecQ&A.md` and the wireframe describe an earlier multi-page design that this one replaced.
 

@@ -4,11 +4,11 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL('https://dustinniles.com'),
   title: 'Dustin Niles',
-  description: 'Photographs, interests and links from Dustin Niles.',
+  description: 'Work, interests and links from Dustin Niles.',
   alternates: { canonical: '/' },
   openGraph: {
     title: 'Dustin Niles',
-    description: 'Photographs, interests and links from Dustin Niles.',
+    description: 'Work, interests and links from Dustin Niles.',
     url: '/',
     type: 'website',
     images: [{ url: '/images/headshot.jpg', width: 960, height: 960, alt: 'Dustin Niles' }],

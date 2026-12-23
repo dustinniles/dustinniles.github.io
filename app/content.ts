@@ -13,22 +13,25 @@ export interface Photo {
   height: number;
   /** Describes the photo for people who can't see it. */
   alt: string;
-  /** Wall label beside the photo. Leave either one as '' to hide it. */
+  /** Label under the photo. Leave either one as '' to hide it. */
   title: string;
   detail: string;
 }
 
-/** One or two sentences: who you are, what you make, where you are. */
+/** One or two sentences: who you are, what you do, where you are. */
 export const intro: string | null = null;
 
-/** Shown in this order. Add or remove entries freely; 6 to 10 is a good range. */
-export const photos: Photo[] = [
-  { file: null, width: 2400, height: 1600, alt: '', title: '', detail: '' },
-  { file: null, width: 1600, height: 2400, alt: '', title: '', detail: '' },
-  { file: null, width: 2400, height: 1600, alt: '', title: '', detail: '' },
-  { file: null, width: 2400, height: 1600, alt: '', title: '', detail: '' },
-  { file: null, width: 1600, height: 2400, alt: '', title: '', detail: '' },
-  { file: null, width: 2400, height: 1600, alt: '', title: '', detail: '' },
+/** What you do now: role, organization, what that means day to day. */
+export const currentWork: string | null = null;
+
+/**
+ * Work you'd point someone to. Two to five is plenty.
+ * `year` and `url` are optional: leave them as '' to hide them.
+ */
+export const projects: { name: string | null; text: string; year: string; url: string }[] = [
+  { name: null, text: '', year: '', url: '' },
+  { name: null, text: '', year: '', url: '' },
+  { name: null, text: '', year: '', url: '' },
 ];
 
 /** A sentence or two on each. */
@@ -36,6 +39,13 @@ export const interests: { name: string; text: string | null }[] = [
   { name: 'Cycling', text: null },
   { name: 'Tech', text: null },
   { name: 'Volunteering', text: null },
+];
+
+/** A small set, shown side by side. Three looks best; six also fills the rows. */
+export const photos: Photo[] = [
+  { file: null, width: 2400, height: 1600, alt: '', title: '', detail: '' },
+  { file: null, width: 2400, height: 1600, alt: '', title: '', detail: '' },
+  { file: null, width: 2400, height: 1600, alt: '', title: '', detail: '' },
 ];
 
 /** Full profile addresses, starting with https:// */
