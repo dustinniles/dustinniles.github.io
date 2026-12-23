@@ -1,16 +1,10 @@
 'use client';
 
-export default function GlobalError({
-  error: _error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+export default function GlobalError({ reset }: { reset: () => void }) {
   return (
-    <html>
+    <html lang="en">
       <body>
-        <h2>Something went wrong!</h2>
+        <h1>Something went wrong</h1>
         <button onClick={() => reset()}>Try again</button>
       </body>
     </html>
