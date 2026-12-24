@@ -9,7 +9,7 @@
 export const links: { name: string; url: string | null }[] = [
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/dustinniles' },
   { name: 'GitHub', url: 'https://github.com/dustinniles' },
-  { name: 'Instagram', url: null },
-  { name: 'Strava', url: null },
-  { name: 'RideWithGPS', url: null },
+  { name: 'Instagram', url: 'https://www.instagram.com/dustinniles/' },
+  { name: 'Strava', url: 'https://www.strava.com/athletes/69062305' },
+  { name: 'Intervals.icu', url: 'https://intervals.icu/athlete/i145345' },
 ];
