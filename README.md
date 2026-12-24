@@ -4,11 +4,9 @@ Personal site: one static page built with Next.js and hosted on GitHub Pages.
 
 ## Editing the site
 
-All the words, links and photos are listed in [`app/content.ts`](app/content.ts). Anything set to `null` shows on the page as a dashed "Add ..." slot.
+The site is a simple landing page: name, headshot and links. The links are in [`app/content.ts`](app/content.ts). A link set to `null` stays off the page until you add its address. The headshot is `public/images/headshot.jpg` (square, sRGB, location metadata removed).
 
-**Photos:** export as sRGB JPEG, 2400 px on the long edge, with location metadata removed. Put them in `public/images/photos/`, then add the file name, pixel size and alt text to `photos` in `app/content.ts`.
-
-**Contact form:** create a form at [formspree.io](https://formspree.io), restrict it to `dustinniles.com` in its settings, and paste its address into `formEndpoint`. Your email address stays in Formspree and never appears here.
+A fuller one-page version with work, interests, photos and a contact form is saved in the git history at commit `5e90ee9`.
 
 ## Running it
 

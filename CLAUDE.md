@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal hub for Dustin Niles at https://dustinniles.com: one static page (intro, work, interests, photographs, contact) built with Next.js (App Router, static export), TypeScript and Tailwind CSS 4, hosted on GitHub Pages.
+Personal hub for Dustin Niles at https://dustinniles.com: a simple landing page (name, headshot, links) built with Next.js (App Router, static export), TypeScript and Tailwind CSS 4, hosted on GitHub Pages.
 
 ## Commands
 
@@ -18,7 +18,7 @@ npm run lint     # ESLint
 
 ```
 app/
-  content.ts        # All editable content: intro, work, interests, photos, links, form address
+  content.ts        # The links, which are the only editable content
   page.tsx          # The whole page
   layout.tsx        # Metadata, skip link
   globals.css       # Colors (light and dark) and fonts
@@ -28,13 +28,14 @@ public/images/      # Headshot and photos/
 originals/          # Full-size source files that shouldn't be published
 ```
 
-- **Missing content:** `null` values in `content.ts` render as dashed "Add ..." slots. Never fill them with invented text, images or facts.
+- **Fuller version:** the owner chose this landing page as a first step. The one-page hub (work, interests, photos, contact form) is in git at `5e90ee9`: `git show 5e90ee9:app/page.tsx` and `5e90ee9:app/content.ts`.
+- **Missing content:** links set to `null` in `content.ts` stay off the page. Never fill them with invented text, images or facts.
 - **CSP:** the policy allows no inline styles, so don't use the `style` prop or `next/image`. Inline scripts are allowed by hash, added after the build.
-- **Contact form:** a plain HTML form that posts to Formspree. The owner asked for it, as an exception to the "no forms" rule in `.specify/memory/constitution.md`. Keep the owner's email address out of the site and the repo.
+- **Contact form:** not on the landing page. The fuller version has a plain HTML form that posts to Formspree. The owner asked for it, as an exception to the "no forms" rule in `.specify/memory/constitution.md`. Keep the owner's email address out of the site and the repo.
 
 ## Design
 
-An all-around personal and professional hub, not a photography portfolio: work comes first and photos are one small section. Quiet and neutral, with lots of space, small type and uncropped photos. IBM Plex Sans, self-hosted. Supports light and dark mode.
+An all-around personal and professional hub, not a photography portfolio: in the fuller version, work comes first and photos are one small section. Quiet and neutral, with lots of space, small type and uncropped photos. IBM Plex Sans, self-hosted. Supports light and dark mode.
 
 `specs/001-website-frontend/`, `WebsiteFlow.md`, `SpecQ&A.md` and the wireframe describe an earlier multi-page design that this one replaced.
 
