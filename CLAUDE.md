@@ -19,6 +19,7 @@ npm run lint     # ESLint
 ```
 app/
   content.ts        # The links, which are the only editable content
+  logos.tsx         # Platform logos for the links (Simple Icons paths, inline SVG)
   page.tsx          # The whole page
   layout.tsx        # Metadata, skip link
   globals.css       # Colors (light and dark) and fonts

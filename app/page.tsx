@@ -1,4 +1,5 @@
 import { links } from './content';
+import { Logo } from './logos';
 
 export default function Home() {
   return (
@@ -17,7 +18,7 @@ export default function Home() {
       />
       <div>
         <h1 className="text-4xl font-light tracking-tight md:text-5xl">Dustin Niles</h1>
-        <ul aria-label="Find me elsewhere" className="mt-5 flex flex-wrap gap-x-6 gap-y-1">
+        <ul aria-label="Find me elsewhere" className="mt-5 -ml-2.5 flex flex-wrap gap-x-2">
           {links.map(
             ({ name, url }) =>
               url && (
@@ -25,9 +26,11 @@ export default function Home() {
                   <a
                     href={url}
                     rel="me noopener noreferrer"
-                    className="flex min-h-11 items-center underline decoration-rule underline-offset-4 hover:decoration-current"
+                    aria-label={name}
+                    title={name}
+                    className="flex size-11 items-center justify-center hover:text-muted"
                   >
-                    {name}
+                    <Logo platform={name} />
                   </a>
                 </li>
               ),
