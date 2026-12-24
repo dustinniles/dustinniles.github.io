@@ -4,107 +4,41 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal website and portfolio for Dustin Niles, hosted on GitHub Pages at https://dustinniles.github.io. Built with Next.js 14+ (App Router), TypeScript, and Tailwind CSS. The site features a fixed sidebar layout with scrolling content area, emphasizing a sparse and minimal design aesthetic focused on large photography and portfolio work.
-
-## Getting Started
-
-```bash
-# Clone the repository
-git clone https://github.com/dustinniles/dustinniles.github.io.git
-cd dustinniles.github.io
-
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-```
+Personal hub for Dustin Niles at https://dustinniles.com: a simple landing page (name, headshot, links) built with Next.js (App Router, static export), TypeScript and Tailwind CSS 4, hosted on GitHub Pages.
 
 ## Commands
 
 ```bash
-# Development
-npm run dev          # Start development server at http://localhost:3000
-
-# Build & Deploy
-npm run build        # Build static site to /out directory
-npm run start        # Start production server (not used for GitHub Pages)
-
-# Code Quality
-npm run lint         # Run ESLint
+npm run dev      # Development server at http://localhost:3000
+npm run build    # Static site in out/, then scripts/add-csp.mjs runs as postbuild
+npm run lint     # ESLint
 ```
 
 ## Architecture
 
-### Layout System
-
-The site uses a two-column layout defined in `app/layout.tsx`:
-- **Fixed sidebar** (left, 256px width): Contains navigation and branding, stays fixed while content scrolls
-- **Scrolling content area** (right): Takes remaining width, contains page content
-
-The sidebar component is located at `components/Sidebar.tsx` and is rendered in the root layout, wrapping all pages.
-
-### Tech Stack
-
-- **Next.js 14+** with App Router and static export (`output: 'export'`)
-- **TypeScript** for type safety
-- **Tailwind CSS 4** for styling (configured via postcss)
-- **System fonts** for fast loading and minimal aesthetic
-
-### Directory Structure
-
 ```
 app/
-  layout.tsx        # Root layout with sidebar
-  page.tsx          # Home page (portfolio grid)
-  globals.css       # Global styles and Tailwind imports
-components/
-  Sidebar.tsx       # Fixed navigation sidebar
-.github/workflows/
-  deploy.yml        # GitHub Actions deployment workflow
+  content.ts        # The links, which are the only editable content
+  page.tsx          # The whole page
+  layout.tsx        # Metadata, skip link
+  globals.css       # Colors (light and dark) and fonts
+  not-found.tsx     # 404 page
+scripts/add-csp.mjs # Adds a hash-based Content Security Policy to the exported HTML
+public/images/      # Headshot and photos/
+originals/          # Full-size source files that shouldn't be published
 ```
+
+- **Fuller version:** the owner chose this landing page as a first step. The one-page hub (work, interests, photos, contact form) is in git at `5e90ee9`: `git show 5e90ee9:app/page.tsx` and `5e90ee9:app/content.ts`.
+- **Missing content:** links set to `null` in `content.ts` stay off the page. Never fill them with invented text, images or facts.
+- **CSP:** the policy allows no inline styles, so don't use the `style` prop or `next/image`. Inline scripts are allowed by hash, added after the build.
+- **Contact form:** not on the landing page. The fuller version has a plain HTML form that posts to Formspree. The owner asked for it, as an exception to the "no forms" rule in `.specify/memory/constitution.md`. Keep the owner's email address out of the site and the repo.
+
+## Design
+
+An all-around personal and professional hub, not a photography portfolio: in the fuller version, work comes first and photos are one small section. Quiet and neutral, with lots of space, small type and uncropped photos. IBM Plex Sans, self-hosted. Supports light and dark mode.
+
+`specs/001-website-frontend/`, `WebsiteFlow.md`, `SpecQ&A.md` and the wireframe describe an earlier multi-page design that this one replaced.
 
 ## Deployment
 
-The site is configured for static export to GitHub Pages:
-- **Build output**: Static HTML/CSS/JS generated in `/out` directory
-- **Deployment**: Automatic via GitHub Actions on push to `main` branch
-- **Workflow**: `.github/workflows/deploy.yml` builds and deploys using GitHub Pages actions
-- **Images**: Unoptimized to support static export
-
-To deploy manually:
-1. Run `npm run build` to generate static files
-2. Push to `main` branch to trigger automatic deployment
-
-## Adding Content
-
-### New Pages
-
-Create new route files in the `app/` directory following Next.js App Router conventions:
-- `app/about/page.tsx` creates `/about` route
-- `app/contact/page.tsx` creates `/contact` route
-
-Update `components/Sidebar.tsx` to add navigation links.
-
-### Portfolio Items
-
-Portfolio items are currently defined as an array in `app/page.tsx`. To add real images:
-1. Place images in `public/` directory
-2. Update the `portfolioItems` array with image paths
-3. Replace placeholder divs with Next.js `Image` components
-
-## Design Principles
-
-- **Minimal and sparse**: Emphasize whitespace and large imagery
-- **Fixed sidebar**: Navigation remains accessible while scrolling content
-- **Typography**: Light font weights, subtle colors (gray-600, gray-900)
-- **Grid layout**: Single-column layout for portfolio items
-
-## Active Technologies
-- TypeScript 5.x with React 19+ (current: 19.2.3) + Next.js 16.1.6 (App Router), Tailwind CSS 4.x via PostCSS, IBM Plex font family (001-website-frontend)
-- Static JSON/array data structures for navigation menus and portfolio items (file-based, no database) (001-website-frontend)
-- TypeScript 5.x with React 19.2.3 and Next.js 16.1.6 (App Router) + Next.js 16.1.6 (App Router, static export), React 19.2.3, Tailwind CSS 4.x (via PostCSS), IBM Plex Sans via @fontsource (001-website-frontend)
-- N/A (static export to GitHub Pages, no database or server-side storage) (001-website-frontend)
-
-## Recent Changes
-- 001-website-frontend: Added TypeScript 5.x with React 19+ (current: 19.2.3) + Next.js 16.1.6 (App Router), Tailwind CSS 4.x via PostCSS, IBM Plex font family
+Pushing to `main` runs `.github/workflows/deploy.yml`. The repo's Pages source must be set to "GitHub Actions"; if it's set to a branch, GitHub publishes the README instead.

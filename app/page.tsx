@@ -1,9 +1,39 @@
+import { links } from './content';
+
 export default function Home() {
   return (
-    <div className="p-12">
-      <div className="flex items-center justify-center min-h-[calc(100vh-6rem)]">
-        <h1 className="text-3xl font-light text-[var(--text-tertiary)] text-center">Select a section to explore</h1>
+    <main
+      id="main"
+      className="mx-auto flex min-h-svh max-w-4xl flex-col justify-center gap-10 px-6 py-16 sm:flex-row sm:items-center sm:gap-14 md:gap-20 md:px-12"
+    >
+      {/* Static export: next/image adds nothing here except inline styles, which the CSP blocks. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/headshot.jpg"
+        alt="Dustin Niles, smiling, in glasses and a green T-shirt"
+        width={960}
+        height={960}
+        className="h-auto w-44 shrink-0 sm:w-56 md:w-72"
+      />
+      <div>
+        <h1 className="text-4xl font-light tracking-tight md:text-5xl">Dustin Niles</h1>
+        <ul aria-label="Find me elsewhere" className="mt-5 flex flex-wrap gap-x-6 gap-y-1">
+          {links.map(
+            ({ name, url }) =>
+              url && (
+                <li key={name}>
+                  <a
+                    href={url}
+                    rel="me noopener noreferrer"
+                    className="flex min-h-11 items-center underline decoration-rule underline-offset-4 hover:decoration-current"
+                  >
+                    {name}
+                  </a>
+                </li>
+              ),
+          )}
+        </ul>
       </div>
-    </div>
+    </main>
   );
 }
